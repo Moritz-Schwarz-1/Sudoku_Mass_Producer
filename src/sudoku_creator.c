@@ -243,6 +243,9 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
             least_candidates = 9 - count_set_bits(allowed_number);
             least_candidates_index = sudoku_index;
         }
+
+        if (least_candidates == 1)
+            break;
     }
 
     if (least_candidates_index == -1) // sudoku solved
@@ -425,7 +428,7 @@ int edit_sudoku(struct sudoku_struct* sudoku, int square_index, int value) {
 
     if (value != 0) {
 
-       uint16_t temp = sudoku->bitfield_checks[x] |
+        uint16_t temp = sudoku->bitfield_checks[x] |
                         sudoku->bitfield_checks[9 + y] |
                         sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3];
 
@@ -457,14 +460,14 @@ int edit_sudoku(struct sudoku_struct* sudoku, int square_index, int value) {
     return 0;
 }
 
-int count_set_bits(uint16_t num)
-{
-    int count = 0;
+int count_set_bits(uint16_t num) {
+    /*int count = 0;
     while (num) {
         num &= (num - 1);
         count++;
     }
-    return count;
+    return count;*/
+    return __builtin_popcountll(num);
 }
 
 int read_parameters(int argc, char* argv[]) {

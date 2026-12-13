@@ -20,7 +20,7 @@ int count_solutions_help(struct sudoku_struct* sudoku);
 
 int solve_sudoku_randomly(struct sudoku_struct* sudoku, int square_index);
 
-int count_solutions(struct sudoku_struct sudoku, int square_index);
+int count_solutions(struct sudoku_struct sudoku);
 
 int validate(struct sudoku_struct* sudoku, int square_index);
 
@@ -65,6 +65,8 @@ int main(int argc, char *argv[]) {
     clock_t start = clock();
 
     int time_groups[41] = {};
+
+    // Main loop starts here
 
     for (int i = 1; i <= sudokus_amount; i++) {
 
@@ -137,8 +139,6 @@ int main(int argc, char *argv[]) {
         }
         sudokus_per_holes[holes_created]++;
         holes_created = 0;
-
-
     }
 
 
@@ -219,6 +219,7 @@ int solve_sudoku(struct sudoku_struct* sudoku, int square_index) {
     return 1;
 }
 
+// Warning: sudoku is likely to be dirty after this call ONLY use copies of sudoku
 int count_solutions_help(struct sudoku_struct* sudoku) {
 
     int solutions_count = 0;
@@ -275,7 +276,7 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
 }
 
 
-int count_solutions(struct sudoku_struct sudoku, int square_index) {
+int count_solutions(struct sudoku_struct sudoku) {
 
     return count_solutions_help(&sudoku);
 }
@@ -332,14 +333,19 @@ int validate(struct sudoku_struct* sudoku, int square_index) {
 
     int compare_value = sudoku->sudoku_puzzle[square_index];
 
-    if ( ( (sudoku->bitfield_checks[x] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
+    if ( ( (sudoku->bitfield_checks[x] |
+            sudoku->bitfield_checks[9 + y] |
+            sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] ) >> (compare_value - 1)  & 0x001 ) == 1)
+        return 1;
+
+   /* if ( ( (sudoku->bitfield_checks[x] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
         return 1;
 
     if ( ( (sudoku->bitfield_checks[9 + y] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
         return 1;
 
     if ( ( (sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
-        return 1;
+        return 1;*/
 
     return 0;
 }
@@ -400,7 +406,7 @@ void create_sudoku(struct sudoku_struct* sudoku, int difficulty){
         int removed_value = sudoku->sudoku_puzzle[hole_index];
         edit_sudoku(sudoku,hole_index,0);
 
-        if (count_solutions(*sudoku,0) > 1) {
+        if (count_solutions(*sudoku) > 1) {
             failed_holes++;
             edit_sudoku(sudoku,hole_index,removed_value);
 

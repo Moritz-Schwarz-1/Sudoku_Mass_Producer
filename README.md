@@ -12,12 +12,12 @@ I let the program create 100,000 Sudokus with the following results <br>
 - **Memory** : 16 GB DDR5 RAM
 - **OS** : Fedora Linux 44 (KDE)
 - **Compiler** : gcc 16.2.1
-- **Compiler Flags** : -O3
+- **Compiler Flags** : -O3 -march=native
 
 ### Results
 - **Sudokus Created** : 100,000
-- **Time spent total** : ~4 Minutes (263 Seconds)
-- **Sudoku throughput** : ~380 Sudokus / second 
+- **Time spent total** : ~2 Minutes (113 Seconds)
+- **Sudoku throughput** : ~886 Sudokus / second 
 
 ### Clue Distribution
 

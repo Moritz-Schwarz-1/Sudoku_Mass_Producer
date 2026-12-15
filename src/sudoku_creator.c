@@ -595,7 +595,7 @@ int read_parameters(int argc, char* argv[]) {
             return 3;
         }
 
-        if (fp != NULL && conflicts[APPEND] == 0 && conflicts[REPLACE == 0]) {
+        if (fp != NULL && conflicts[APPEND] == 0 && conflicts[REPLACE] == 0) {
             printf("\nERROR: sudokus.txt already exists. use \"--append\" or \"--replace\" to specify what to do!\n");
             return 3;
         }

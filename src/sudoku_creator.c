@@ -62,12 +62,10 @@ int main(int argc, char *argv[]) {
         return init_status;
 
     srand(time(NULL));
-
-    int sudokus_per_holes[81]= {0};
-
     clock_t start = clock();
 
-    int time_groups[41] = {};
+    int sudokus_per_holes[81]= {0};
+    int time_groups[51] = {};
 
     // Main loop starts here
 
@@ -102,20 +100,24 @@ int main(int argc, char *argv[]) {
             double sudoku_time = (double) sudoku_timee / CLOCKS_PER_SEC;
 
             for (int time_interval = 1; time_interval <= 9; time_interval++) {
-                if (  sudoku_time < 0.001 * time_interval)
+                if (  sudoku_time < 0.0001 * time_interval)
                     time_groups[time_interval]++;
             }
             for (int time_interval = 1; time_interval <= 9; time_interval++) {
-                if ( sudoku_time < 0.01 * time_interval)
+                if (  sudoku_time < 0.001 * time_interval)
                     time_groups[time_interval + 9]++;
             }
             for (int time_interval = 1; time_interval <= 9; time_interval++) {
-                if ( sudoku_time < 0.1 * time_interval)
+                if ( sudoku_time < 0.01 * time_interval)
                     time_groups[time_interval + 18]++;
             }
             for (int time_interval = 1; time_interval <= 9; time_interval++) {
-                if ( sudoku_time < 1.0 * time_interval)
+                if ( sudoku_time < 0.1 * time_interval)
                     time_groups[time_interval + 27]++;
+            }
+            for (int time_interval = 1; time_interval <= 9; time_interval++) {
+                if ( sudoku_time < 1.0 * time_interval)
+                    time_groups[time_interval + 36]++;
             }
         }
 
@@ -622,34 +624,37 @@ int read_parameters(int argc, char* argv[]) {
 
 void print_time_groups(int time_groups[41]) {
 
-
-        for (int time_interval = 1; time_interval <= 9; time_interval++) {
-            printf("\n... %5.3f seconds: %11g%%   ", 0.001 * time_interval, (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
-            // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.001 * (time_interval) / ((double)end / CLOCKS_PER_SEC) * 100);
-            if (time_groups[time_interval] == sudokus_amount)
-                break;
-        }
-        for (int time_interval = 10; time_interval <= 18; time_interval++) {
-            printf("\n... %5.3f seconds: %11g%%   ", 0.01 * (time_interval - 9), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
-            // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.01 * (time_interval - 9) / ((double)end / CLOCKS_PER_SEC) * 100);
-            if (time_groups[time_interval] == sudokus_amount)
-                break;
-        }
-        for (int time_interval = 19; time_interval <= 27; time_interval++) {
-            printf("\n... %5.3f seconds: %11g%%   ", 0.1 * (time_interval - 18), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
-            // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.1 * (time_interval - 18) / ((double)end / CLOCKS_PER_SEC) * 100);
-            if (time_groups[time_interval] == sudokus_amount)
-                break;
-        }
-        for (int time_interval = 28; time_interval <= 36; time_interval++) {
-            printf("\n... %5.3f seconds: %11g%%   ", 1.0 * (time_interval - 27), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
-            // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 1.0 * (time_interval - 27) / ((double)end / CLOCKS_PER_SEC) * 100);
-            if (time_groups[time_interval] == sudokus_amount)
-                break;
-        }
-        printf("\n");
-
-
+    for (int time_interval = 1; time_interval <= 9; time_interval++) {
+        printf("\n... %7g seconds: %11g%%   ", 0.0001 * time_interval, (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.001 * (time_interval) / ((double)end / CLOCKS_PER_SEC) * 100);
+        if (time_groups[time_interval] == sudokus_amount)
+            break;
+    }
+    for (int time_interval = 10; time_interval <= 18; time_interval++) {
+        printf("\n... %7g seconds: %11g%%   ", 0.001 * time_interval, (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.001 * (time_interval) / ((double)end / CLOCKS_PER_SEC) * 100);
+        if (time_groups[time_interval] == sudokus_amount)
+            break;
+    }
+    for (int time_interval = 19; time_interval <= 27; time_interval++) {
+        printf("\n... %7g seconds: %11g%%   ", 0.01 * (time_interval - 9), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.01 * (time_interval - 9) / ((double)end / CLOCKS_PER_SEC) * 100);
+        if (time_groups[time_interval] == sudokus_amount)
+            break;
+    }
+    for (int time_interval = 28; time_interval <= 36; time_interval++) {
+        printf("\n... %7g seconds: %11g%%   ", 0.1 * (time_interval - 18), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.1 * (time_interval - 18) / ((double)end / CLOCKS_PER_SEC) * 100);
+        if (time_groups[time_interval] == sudokus_amount)
+            break;
+    }
+    for (int time_interval = 37; time_interval <= 45; time_interval++) {
+        printf("\n... %7.3f seconds: %11g%%   ", 1.0 * (time_interval - 27), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 1.0 * (time_interval - 27) / ((double)end / CLOCKS_PER_SEC) * 100);
+        if (time_groups[time_interval] == sudokus_amount)
+            break;
+    }
+    printf("\n");
 }
 
 void print_sudoku_method(struct sudoku_struct sudoku, int method) {

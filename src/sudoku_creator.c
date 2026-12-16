@@ -52,7 +52,7 @@ int numbering = 1; // determines whether #XX follows sudokus
 int print_mode = LINE_PRINTING;
 int disable_output = 0;
 
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) { // TODO implement --seed flag
     fp = fopen("sudokus.txt","r");
 
     int init_status = read_parameters(argc, argv);
@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) {
     if (init_status)
         return init_status;
 
-    srand(time(NULL));
+    srand(0);
     clock_t start = clock();
 
     int sudokus_per_holes[81]= {0};
@@ -631,25 +631,25 @@ void print_time_groups(int time_groups[41]) {
             break;
     }
     for (int time_interval = 10; time_interval <= 18; time_interval++) {
-        printf("\n... %7g seconds: %11g%%   ", 0.001 * time_interval, (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        printf("\n... %7g seconds: %11g%%   ", 0.001 * (time_interval - 9), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
         // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.001 * (time_interval) / ((double)end / CLOCKS_PER_SEC) * 100);
         if (time_groups[time_interval] == sudokus_amount)
             break;
     }
     for (int time_interval = 19; time_interval <= 27; time_interval++) {
-        printf("\n... %7g seconds: %11g%%   ", 0.01 * (time_interval - 9), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        printf("\n... %7g seconds: %11g%%   ", 0.01 * (time_interval - 18), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
         // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.01 * (time_interval - 9) / ((double)end / CLOCKS_PER_SEC) * 100);
         if (time_groups[time_interval] == sudokus_amount)
             break;
     }
     for (int time_interval = 28; time_interval <= 36; time_interval++) {
-        printf("\n... %7g seconds: %11g%%   ", 0.1 * (time_interval - 18), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        printf("\n... %7g seconds: %11g%%   ", 0.1 * (time_interval - 27), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
         // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 0.1 * (time_interval - 18) / ((double)end / CLOCKS_PER_SEC) * 100);
         if (time_groups[time_interval] == sudokus_amount)
             break;
     }
     for (int time_interval = 37; time_interval <= 45; time_interval++) {
-        printf("\n... %7.3f seconds: %11g%%   ", 1.0 * (time_interval - 27), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
+        printf("\n... %7.3f seconds: %11g%%   ", 1.0 * (time_interval - 36), (time_groups[time_interval] - time_groups[time_interval - 1] )/ (double)sudokus_amount * 100);
         // printf("Time consumed: %8.5g%%", (time_groups[time_interval] - time_groups[time_interval - 1]) * 1.0 * (time_interval - 27) / ((double)end / CLOCKS_PER_SEC) * 100);
         if (time_groups[time_interval] == sudokus_amount)
             break;

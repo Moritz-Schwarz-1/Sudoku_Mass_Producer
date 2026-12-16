@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) { // TODO implement --seed flag
     if (init_status)
         return init_status;
 
-    srand(0);
+    srand(time(NULL));
     clock_t start = clock();
 
     int sudokus_per_holes[81]= {0};
@@ -204,12 +204,13 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
                                     sudoku->bitfield_checks[9 + y] |
                                     sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] );
 
-        if ( 9 - count_set_bits(allowed_number) < least_candidates ) {
-            least_candidates = 9 - count_set_bits(allowed_number);
+        int set_bits = count_set_bits(allowed_number); // TODO check whether this really helps
+        if ( 9 - set_bits < least_candidates ) {
+            least_candidates = 9 - set_bits;
             least_candidates_index = sudoku_index;
         }
 
-        if (least_candidates == 1)
+        if  (least_candidates == 1)
             break;
     }
 
@@ -397,7 +398,7 @@ int edit_sudoku(struct sudoku_struct* sudoku, int square_index, int value) {
                         sudoku->bitfield_checks[9 + y] |
                         sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3];
 
-        if (temp >> (value - 1) & 0x0001)
+        if (temp >> (value - 1) & 0x0001) // Number already in row col or box
             return 1;
 
        /* if ( ( (sudoku->bitfield_checks[x] >> (value - 1 ) ) & 0x0001 ) == 1)

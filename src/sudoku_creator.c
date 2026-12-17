@@ -47,6 +47,7 @@ FILE* fp;
 unsigned int sudokus_amount = 50;
 int difficulty = 81;
 int print_time_stamps = 0;
+unsigned int seed;
 
 int numbering = 1; // determines whether #XX follows sudokus
 int print_mode = LINE_PRINTING;
@@ -61,7 +62,7 @@ int main(int argc, char *argv[]) { // TODO implement --seed flag
     if (init_status)
         return init_status;
 
-    srand(time(NULL));
+    srand(seed);
     clock_t start = clock();
 
     int sudokus_per_holes[81]= {0};
@@ -438,8 +439,8 @@ int count_set_bits(uint16_t num) {
 
 int read_parameters(int argc, char* argv[]) {
     if (argc > 1) {
-        enum conflicts {APPEND, REPLACE, MAX_DIFF, AMOUNT, NO_NUMBERING, ONELINE, BLOCK};
-        int conflicts[7] = {}; // Keep track of conflicting arguments
+        enum conflicts {APPEND, REPLACE, MAX_DIFF, AMOUNT, NO_NUMBERING, ONELINE, BLOCK, SEED};
+        int conflicts[8] = {}; // Keep track of conflicting arguments
 
         for (int arguments = 1; arguments < argc; arguments++) {
             // Reading argv[]
@@ -466,14 +467,15 @@ int read_parameters(int argc, char* argv[]) {
                        "\nConfigure Sudokus\n"
                        "--set-max-diff [VALUE] : sets how many numbers the creator tries to remove. Accepts nonnegative integers and truncates them to 81 if too big. (Default: 81)\n"
                        "--set-amount [VALUE] : sets how many sudokus should be created. Accepts nonnegative integers. (Default: 50)\n"
+                       "--set-seed [VALUE] : sets a seed for the sudokus, use \'r\' for a random seed. (Default: r)\n"
                        "\n"
                        "\n"
                        "Configure Output\n"
                        "--no-numbering : Disables the #XX after the sudokus in sudokus.txt, which stores the difficulty of a sudoku.\n"
-                       "--oneline : prints sudokus in one line\n"
-                       "--block : prints sudokus in a 9x9 grid\n"
-                       "--print-times : prints more detailed information about sudoku creating times\n"
-                       "--disable-output : disables output\n"
+                       "--oneline : prints sudokus in one line.\n"
+                       "--block : prints sudokus in a 9x9 grid.\n"
+                       "--print-times : prints more detailed information about sudoku creating times.\n"
+                       "--disable-output : disables output.\n"
                        "\n"
                        "--help or -h : lists all Flags\n"
                        "");
@@ -538,6 +540,19 @@ int read_parameters(int argc, char* argv[]) {
                 disable_output = 1;
             }
 
+            else if (!strcmp (argv[arguments], "--set-seed")) {
+                if (++arguments >= argc) {
+                    printf("ERROR: \"--sset-seed didnt get a parameter\"\n");
+                    return 3;
+                }
+                conflicts[SEED]++;
+
+                if ( !strcmp(argv[arguments], "r") )
+                    seed = time(NULL);
+                else
+                    seed = atoi(argv[arguments]);
+            }
+
             else {
                 printf("ERROR: unknown argument: %s\n", argv[arguments]);
                 return 3;
@@ -547,15 +562,15 @@ int read_parameters(int argc, char* argv[]) {
         // Check if conflict
 
         if (conflicts[APPEND] > 0 && conflicts[REPLACE] > 0) {
-            printf("ERROR: got contradicting arguments \"--replace\" and \"--append\"\n");
+            printf("ERROR: got contradicting arguments \"--replace\" and \"--append\"\n. Please use only ONE of these\n");
             return 3;
         }
         if (conflicts[MAX_DIFF] > 1) {
-            printf("ERROR: got contradicting parameters for \"--set-max-diff\"\n");
+            printf("ERROR: got the parameter \"--set-max-diff\" more than once. Please use it only once!\n");
             return 3;
         }
         if (conflicts[AMOUNT] > 1) {
-            printf("ERROR: got contradicting parameters for \"-set-amount\"\n");
+            printf("ERROR: got the parameter \"--set-amount\" more than once. Please use it only once!\n");
             return 3;
         }
 
@@ -566,6 +581,11 @@ int read_parameters(int argc, char* argv[]) {
 
         if (conflicts[BLOCK] > 0 && conflicts[ONELINE] > 0) {
             printf("\nERROR: got contradicting parameters \"--block\" and \"--oneline\". Please use only ONE of these.\n");
+            return 3;
+        }
+
+        if (conflicts[SEED] > 1) {
+            printf("ERROR: got the parameter \"--set-seed\" more than once. Please use it only once!\n");
             return 3;
         }
 

@@ -205,9 +205,8 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
                                     sudoku->bitfield_checks[9 + y] |
                                     sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] );
 
-        int set_bits = count_set_bits(allowed_number); // TODO check whether this really helps
-        if ( 9 - set_bits < least_candidates ) {
-            least_candidates = 9 - set_bits;
+        if ( 9 - count_set_bits(allowed_number) < least_candidates ) {
+            least_candidates = 9 - count_set_bits(allowed_number);
             least_candidates_index = sudoku_index;
         }
 
@@ -217,7 +216,6 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
 
     if (least_candidates_index == -1) // sudoku solved
         return 1;
-
 
 
     for (int i = 1; i <= 9; i++) {

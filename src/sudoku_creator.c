@@ -8,7 +8,6 @@
 #define BLOCK_PRINTING 1
 #define LINE_PRINTING 0
 
-
 struct sudoku_struct {
     int sudoku_puzzle[81];
     uint16_t bitfield_checks[27];
@@ -53,7 +52,7 @@ int numbering = 1; // determines whether #XX follows sudokus
 int print_mode = LINE_PRINTING;
 int disable_output = 0;
 
-int main(int argc, char *argv[]) { // TODO implement --seed flag
+int main(int argc, char *argv[]) {
 
     seed = time(NULL);
     fp = fopen("sudokus.txt","r");
@@ -383,15 +382,6 @@ int edit_sudoku(struct sudoku_struct* sudoku, int square_index, int value) {
         if (temp >> (value - 1) & 0x0001) // Number already in row col or box
             return 1;
 
-       /* if ( ( (sudoku->bitfield_checks[x] >> (value - 1 ) ) & 0x0001 ) == 1)
-            return 1;
-
-        if ( ( (sudoku->bitfield_checks[9 + y] >> (value - 1 ) ) & 0x0001 ) == 1)
-            return 1;
-
-        if ( ( (sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] >> (value - 1 ) ) & 0x0001 ) == 1)
-            return 1;*/
-
         sudoku->sudoku_puzzle[square_index] = value;
         sudoku->bitfield_checks[x] |= (0x0001 << (value - 1));
         sudoku->bitfield_checks[9 + y] |= (0x0001 << (value - 1));
@@ -408,13 +398,7 @@ int edit_sudoku(struct sudoku_struct* sudoku, int square_index, int value) {
     return 0;
 }
 
-int count_set_bits(uint16_t num) {
-    /*int count = 0;
-    while (num) {
-        num &= (num - 1);
-        count++;
-    }
-    return count;*/
+inline int count_set_bits(uint16_t num) {
     return __builtin_popcountll(num);
 }
 

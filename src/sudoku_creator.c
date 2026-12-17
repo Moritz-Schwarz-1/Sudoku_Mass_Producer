@@ -187,7 +187,6 @@ int solve_sudoku(struct sudoku_struct* sudoku, int square_index) {
 
 // Warning: sudoku is likely to be dirty after this call ONLY use copies of sudoku
 int count_solutions_help(struct sudoku_struct* sudoku) {
-
     int solutions_count = 0;
 
     int least_candidates = 10;
@@ -219,29 +218,19 @@ int count_solutions_help(struct sudoku_struct* sudoku) {
         return 1;
 
 
-    if (sudoku->sudoku_puzzle[ least_candidates_index ] == 0) {
 
-        for (int i = 1; i <= 9; i++) {
+    for (int i = 1; i <= 9; i++) {
 
-            if (!edit_sudoku(sudoku, least_candidates_index, i)) {
+        if (!edit_sudoku(sudoku, least_candidates_index, i)) {
 
-                solutions_count += count_solutions_help(sudoku);
+            solutions_count += count_solutions_help(sudoku);
 
-                if ( solutions_count > 1)
-                    return 2;
+            if ( solutions_count > 1)
+                return 2;
 
-                edit_sudoku(sudoku,least_candidates_index,0);
-
-            }
+            edit_sudoku(sudoku,least_candidates_index,0);
         }
     }
-
-    else {
-        solutions_count += count_solutions_help(sudoku);
-        if (solutions_count > 1)
-            return 2;
-    }
-
     return solutions_count;
 }
 
@@ -307,15 +296,6 @@ int validate(struct sudoku_struct* sudoku, int square_index) {
             sudoku->bitfield_checks[9 + y] |
             sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] ) >> (compare_value - 1)  & 0x001 ) == 1)
         return 1;
-
-   /* if ( ( (sudoku->bitfield_checks[x] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
-        return 1;
-
-    if ( ( (sudoku->bitfield_checks[9 + y] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
-        return 1;
-
-    if ( ( (sudoku->bitfield_checks[18 + x / 3 + y / 3 * 3] >> (compare_value - 1 ) ) & 0x0001 ) == 1)
-        return 1;*/
 
     return 0;
 }
@@ -640,7 +620,6 @@ int read_parameters(int argc, char* argv[]) {
     }
 
     return 0;
-
 }
 
 void print_time_groups(int time_groups[41]) {
@@ -698,5 +677,4 @@ void print_sudoku_method(struct sudoku_struct sudoku, int method) {
         print_sudoku(sudoku.sudoku_puzzle,fp);
         fprintf(fp,"_____________________________________");
     }
-
 }

@@ -54,6 +54,8 @@ int print_mode = LINE_PRINTING;
 int disable_output = 0;
 
 int main(int argc, char *argv[]) { // TODO implement --seed flag
+
+    seed = time(NULL);
     fp = fopen("sudokus.txt","r");
 
     int init_status = read_parameters(argc, argv);
@@ -317,7 +319,6 @@ void print_sudoku(int sudoku[81], FILE* fp) {
         fprintf(fp,"\n");
     }
 }
-
 
 void print_sudoku_oneline(int sudoku[81] ) {
 

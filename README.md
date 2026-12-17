@@ -13,11 +13,12 @@ I let the program create 100,000 Sudokus with the following results <br>
 - **OS** : Fedora Linux 44 (KDE)
 - **Compiler** : gcc 16.2.1
 - **Compiler Flags** : -O3 -march=native
+- **Program Flags** : --set-amount 100000 --replace --set-seed 0
 
 ### Results
 - **Sudokus Created** : 100,000
-- **Time spent total** : ~2 Minutes (113 Seconds)
-- **Sudoku throughput** : ~886 Sudokus / second 
+- **Time spent total** : ~1.5 Minutes (92 Seconds)
+- **Sudoku throughput** : ~1100 Sudokus / second 
 
 ### Clue Distribution
 
